@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolt Signup</title>
+  <link rel="stylesheet" href="index.css"> 
+</head>
+<body>
+  <section class="login-section">
+    <div class="login-content">
+      <h1 id="signup-title">Signup</h1>
+      <div class="login-form">
+        <h2>SIGN UP</h2>
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Email" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+          </div>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Full Name" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" placeholder="Phone Number" required>
+          </div>
+          <div class="form-group type-specific" id="type-specific-field">
+            <!-- Dynamically populated based on type -->
+          </div>
+          <button type="submit" class="cta-button">Sign Up →</button>
+        </form>
+        <p>Already registered? <a href="login.html" class="signup-link">Login here</a></p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Read query parameter to customize signup page
+    const urlParams = new URLSearchParams(window.location.search);
+    const type = urlParams.get('type');
+    const signupTitle = document.getElementById('signup-title');
+    const typeSpecificField = document.getElementById('type-specific-field');
+
+    if (type) {
+      switch (type.toLowerCase()) {
+        case 'driver':
+          signupTitle.textContent = 'Driver Signup';
+          typeSpecificField.innerHTML = `
+            <label for="licenseDetails">Driver's License Details</label>
+            <input type="text" id="licenseDetails" name="licenseDetails" placeholder="License Details" required>
+          `;
+          break;
+        case 'courier':
+          signupTitle.textContent = 'Courier Signup';
+          typeSpecificField.innerHTML = `
+            <label for="vehicleType">Vehicle Type</label>
+            <input type="text" id="vehicleType" name="vehicleType" placeholder="Vehicle Type (e.g., Bike, Car)" required>
+          `;
+          break;
+        case 'merchant':
+          signupTitle.textContent = 'Merchant Signup';
+          typeSpecificField.innerHTML = `
+            <label for="businessName">Business Name</label>
+            <input type="text" id="businessName" name="businessName" placeholder="Business Name" required>
+          `;
+          break;
+        case 'store':
+          signupTitle.textContent = 'Store Signup';
+          typeSpecificField.innerHTML = `
+            <label for="businessName">Store Name</label>
+            <input type="text" id="businessName" name="businessName" placeholder="Store Name" required>
+          `;
+          break;
+        case 'fleet':
+          signupTitle.textContent = 'Fleet Owner Signup';
+          typeSpecificField.innerHTML = `
+            <label for="fleetDetails">Fleet Details</label>
+            <input type="text" id="fleetDetails" name="fleetDetails" placeholder="Fleet Details" required>
+          `;
+          break;
+        default:
+          signupTitle.textContent = 'Signup';
+          typeSpecificField.style.display = 'none';
+      }
+    } else {
+      typeSpecificField.style.display = 'none';
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
